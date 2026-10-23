@@ -1,7 +1,7 @@
 # Released results
 
-Derived data released with the companion paper (Music Performance
-Research submission). Everything here is *output* of the pipeline
+Derived data released with the companion paper (journal article in
+preparation). Everything here is *output* of the pipeline
 described in [docs/method.md](../docs/method.md), computed on the
 five-recording paper-1 corpus ([docs/data.md](../docs/data.md) §6);
 the *input* metadata live in [`data/metadata/`](../data/metadata/).

@@ -11,11 +11,11 @@ three axes:
 - **range** (compression) — compression / expansion of pitch span
 - **contour** (direction) — score-informed Spearman correlation of pitch shape
 
-> **Status**: Released ahead of the submission of the companion paper to
-> *Music Performance Research*, whose data-and-code statement points at
-> this repository. A companion presentation at the Fall Meeting of the
-> Japanese Society for Music Perception and Cognition (JSMPC) is
-> scheduled for 31 October--1 November 2026.
+> **Status**: A companion journal article is in preparation; its
+> data-and-code statement will point at this repository. A companion
+> presentation (in Japanese) at the Fall Meeting of the Japanese Society
+> for Music Perception and Cognition (JSMPC) is scheduled for
+> 1 November 2026.
 
 [日本語版 README](README.ja.md)
 
@@ -74,7 +74,7 @@ See [LEGAL_NOTICE.md](LEGAL_NOTICE.md) before running the fetch script.
 
 ## Citation
 
-The companion journal article is under submission. Until it is
+The companion journal article is in preparation. Until it is
 published, please cite this repository directly
 (see also [CITATION.cff](CITATION.cff)):
 
@@ -87,12 +87,13 @@ published, please cite this repository directly
   url     = {https://github.com/ggszk-lab/sprechstimme-pitch},
   version = {1.0.0},
   note    = {Reference implementation and released data for the
-             companion paper (under submission)}
+             companion paper (in preparation)}
 }
 ```
 
-<!-- TODO: replace with the article citation once the MPR paper (or the
-     JSMPC Fall 2026 proceedings paper) is published -->
+<!-- TODO: after the JSMPC Fall 2026 talk (1 Nov 2026), add the proceedings
+     paper as the primary citation; replace with the journal article once
+     published -->
 
 ## License
 

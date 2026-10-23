@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: >-
   If you use this software or the released data, please cite the
-  repository as below. The companion journal article is under
-  submission; this entry will be updated with the article reference
+  repository as below. The companion journal article is in
+  preparation; this entry will be updated with the article reference
   once it is published.
 type: software
 title: "sprechstimme-pitch: quantitative three-axis analysis of Sprechstimme pitch in Pierrot lunaire No. 7"
