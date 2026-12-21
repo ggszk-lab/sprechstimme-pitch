@@ -13,9 +13,9 @@ three axes:
 
 > **Status**: A companion journal article is in preparation; its
 > data-and-code statement will point at this repository. A companion
-> presentation (in Japanese) at the Fall Meeting of the Japanese Society
-> for Music Perception and Cognition (JSMPC) is scheduled for
-> 1 November 2026.
+> presentation (in Japanese) was given at the 2026 Fall Meeting of the
+> Japanese Society for Music Perception and Cognition (JSMPC) on
+> 1 November 2026 (presentation no. JSMPC2026(2)-13).
 
 [日本語版 README](README.ja.md)
 
@@ -75,10 +75,23 @@ See [LEGAL_NOTICE.md](LEGAL_NOTICE.md) before running the fetch script.
 ## Citation
 
 The companion journal article is in preparation. Until it is
-published, please cite this repository directly
-(see also [CITATION.cff](CITATION.cff)):
+published, please cite the JSMPC proceedings paper (in Japanese) and
+this repository (see also [CITATION.cff](CITATION.cff)):
 
 ```bibtex
+@inproceedings{suzuki2026jsmpc,
+  author    = {Suzuki, Gengo},
+  title     = {Three-Axis Decomposition of Pitch Deviation for Visualizing
+               Sprechstimme Interpretation Differences: A Case Study of
+               Schoenberg's Pierrot lunaire, No.~7},
+  booktitle = {2026 Fall Meeting of the Japanese Society for Music
+               Perception and Cognition},
+  number    = {JSMPC2026(2)-13},
+  address   = {Osaka, Japan},
+  year      = {2026},
+  note      = {In Japanese}
+}
+
 @software{suzuki2026sprechstimmepitch,
   author  = {Suzuki, Gengo},
   title   = {sprechstimme-pitch: quantitative three-axis analysis of
@@ -91,8 +104,7 @@ published, please cite this repository directly
 }
 ```
 
-<!-- TODO: after the JSMPC Fall 2026 talk (1 Nov 2026), add the proceedings
-     paper as the primary citation; replace with the journal article once
+<!-- TODO: replace the proceedings paper with the journal article once
      published -->
 
 ## License

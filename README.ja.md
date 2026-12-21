@@ -10,7 +10,7 @@ reference implementation．
 - **range（compression）**: 楽譜上の音高変動幅に対する圧縮／拡張
 - **contour（direction）**: 楽譜の音高輪郭への追従度（score-informed Spearman）
 
-> **Status**: 対応する論文誌論文（英語）は準備中で，その Data and code availability が本リポジトリを参照する予定．日本語の予稿は日本音楽知覚認知学会 2026 年度秋季研究発表会（2026-11-01）で発表予定．
+> **Status**: 対応する論文誌論文（英語）は準備中で，その Data and code availability が本リポジトリを参照する予定．日本語の予稿は日本音楽知覚認知学会 2026 年度秋季研究発表会（2026-11-01，JSMPC2026(2)-13）で発表した．
 
 [English README](README.md)
 
@@ -61,10 +61,14 @@ EU・日本では隣接権が 2011 年に失効済み（PD 同等）．
 
 ## 引用
 
-対応する論文誌論文は準備中です．刊行までは本リポジトリ自体を引用してください
+対応する論文誌論文は準備中です．刊行までは，次の予稿と本リポジトリを引用してください
 （BibTeX は [英語版 README](README.md#citation) / [CITATION.cff](CITATION.cff) を参照）．
 
-<!-- TODO: JSMPC 秋季 2026 発表（2026-11-01）後に予稿を主引用として追加．論文誌版刊行後に差し替え -->
+- 鈴木源吾 (2026). ピッチ偏差の三軸分解による Sprechstimme 解釈差の可視化
+  ―Schoenberg《月に憑かれたピエロ》No.7 の事例分析―. 日本音楽知覚認知学会
+  2026 年度秋季研究発表会, JSMPC2026(2)-13.
+
+<!-- TODO: 論文誌版刊行後に差し替え -->
 
 ## ライセンス
 

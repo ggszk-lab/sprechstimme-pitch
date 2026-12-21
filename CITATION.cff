@@ -1,9 +1,11 @@
 cff-version: 1.2.0
 message: >-
   If you use this software or the released data, please cite the
-  repository as below. The companion journal article is in
-  preparation; this entry will be updated with the article reference
-  once it is published.
+  proceedings paper of the JSMPC 2026 Fall Meeting presentation
+  (in Japanese) given under preferred-citation, and the repository as
+  below. The companion journal article is in preparation; the
+  preferred citation will be updated with the article reference once
+  it is published.
 type: software
 title: "sprechstimme-pitch: quantitative three-axis analysis of Sprechstimme pitch in Pierrot lunaire No. 7"
 authors:
@@ -13,3 +15,21 @@ repository-code: "https://github.com/ggszk-lab/sprechstimme-pitch"
 license: MIT
 version: 1.0.0
 date-released: "2026-08-08"
+preferred-citation:
+  type: conference-paper
+  title: "Three-Axis Decomposition of Pitch Deviation for Visualizing Sprechstimme Interpretation Differences: A Case Study of Schoenberg's Pierrot lunaire, No. 7"
+  authors:
+    - family-names: Suzuki
+      given-names: Gengo
+  collection-title: "2026 Fall Meeting of the Japanese Society for Music Perception and Cognition"
+  number: "JSMPC2026(2)-13"
+  year: 2026
+  month: 11
+  languages:
+    - ja
+  conference:
+    name: "2026 Fall Meeting of the Japanese Society for Music Perception and Cognition (JSMPC)"
+    city: Osaka
+    country: JP
+    date-start: "2026-10-31"
+    date-end: "2026-11-01"
