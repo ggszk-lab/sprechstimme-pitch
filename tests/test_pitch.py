@@ -72,6 +72,15 @@ def test_is_pyin_unreliable_pitch_class() -> None:
     assert "pitch_class_oct_1" in reasons
 
 
+def test_is_pyin_unreliable_keeps_fifths() -> None:
+    for label in ("fifth_down", "fifth_up"):
+        flag, reasons = is_pyin_unreliable(
+            voiced_ratio=1.0, f0_iqr_cent=100.0, pitch_class_error=label
+        )
+        assert flag is False
+        assert reasons == ""
+
+
 def test_is_pyin_unreliable_no_estimate_when_voiced_ratio_nan() -> None:
     flag, reasons = is_pyin_unreliable(
         voiced_ratio=float("nan"),

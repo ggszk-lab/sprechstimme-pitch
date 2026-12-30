@@ -154,20 +154,27 @@ A note is flagged as unreliable when **any** of these hold:
 |---------------------|-------------------|------------------------|
 | `voiced_ratio < t`  | `t = 0.5`         | `voiced_low`           |
 | `f0_iqr_cent > t`   | `t = 500`         | `iqr_high`             |
-| pitch-class error   | `tol = 50` cent   | `pitch_class_<oct_1\|oct_2\|fifth_down\|fifth_up>` |
+| octave error        | `tol = 50` cent   | `pitch_class_<oct_1\|oct_2>` |
 | `voiced_ratio` NaN  | —                 | `no_estimate`          |
 
-The pitch-class error categorises a per-note error as a typical pYIN
-locking artefact:
+The pitch-class error labels a per-note error by its size:
 
 - `oct_1`      — `|err| ≈ 1200 ± tol` (octave error)
 - `oct_2`      — `|err| ≈ 2400 ± tol` (two-octave error)
-- `fifth_down` — `err ≈ -700 ± tol`   (fifth subharmonic)
-- `fifth_up`   — `err ≈ +700 ± tol`
+- `fifth_down` — `err ≈ -700 ± tol`   (diagnostic label only)
+- `fifth_up`   — `err ≈ +700 ± tol`   (diagnostic label only)
 - `within`     — none of the above
 
+Only the octave labels exclude a note. A fifth (3:2) is not a
+sub-multiple of the true F0, and an error of that size can be a genuine
+low pitch: the five bou-1961 notes near -700 cents were audibly low when
+checked by ear. Release v1.0 and the JSMPC 2026 proceedings paper also
+excluded the fifth labels; the change moves only bou-1961 (range 0.83 ->
+0.96, contour 0.87 -> 0.80, contour std 0.07 -> 0.12) and leaves every
+offset and type unchanged.
+
 Crucially we do **not** filter notes solely by absolute error magnitude.
-A 770-cent deviation that does not match any subharmonic is interpreted
+A 770-cent deviation that does not match an octave is interpreted
 as the performer's intentional speech-like delivery and kept for the
 three-axis computation.
 

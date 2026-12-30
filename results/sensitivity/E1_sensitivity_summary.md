@@ -8,7 +8,7 @@ Robustness of the deterministic sequential-threshold classification is verified 
 |---|---|---|---|
 | ath-1973 | -23 | 0.040 | pitch-faithful |
 | hul-2012 | -30 | 0.054 | pitch-faithful |
-| bou-1961 | -668 | 0.067 | directed-recitation |
+| bou-1961 | -668 | 0.119 | directed-recitation |
 | bou-1977 | -25 | 0.050 | pitch-faithful |
 | her-1991 | -320 | 0.637 | dynamic |
 
@@ -26,10 +26,10 @@ The baseline type is retained in **20/20** LOSO reclassifications.
 | hul-2012 | m18b6_m19b5 | 0.0 | 0.061 | pitch-faithful | ✓ |
 | hul-2012 | m5 | -60.0 | 0.034 | pitch-faithful | ✓ |
 | hul-2012 | m8 | -60.0 | 0.042 | pitch-faithful | ✓ |
-| bou-1961 | m13 | -805.0 | 0.076 | directed-recitation | ✓ |
-| bou-1961 | m18b6_m19b5 | -530.0 | 0.063 | directed-recitation | ✓ |
-| bou-1961 | m5 | -805.0 | 0.021 | directed-recitation | ✓ |
-| bou-1961 | m8 | -530.0 | 0.076 | directed-recitation | ✓ |
+| bou-1961 | m13 | -770.0 | 0.134 | directed-recitation | ✓ |
+| bou-1961 | m18b6_m19b5 | -565.0 | 0.123 | directed-recitation | ✓ |
+| bou-1961 | m5 | -770.0 | 0.072 | directed-recitation | ✓ |
+| bou-1961 | m8 | -565.0 | 0.108 | directed-recitation | ✓ |
 | bou-1977 | m13 | -10.0 | 0.024 | pitch-faithful | ✓ |
 | bou-1977 | m18b6_m19b5 | -10.0 | 0.055 | pitch-faithful | ✓ |
 | bou-1977 | m5 | -40.0 | 0.044 | pitch-faithful | ✓ |
@@ -75,7 +75,7 @@ Counters the objection that the grid is simply too narrow to flip anything: how 
 |---|---|---|---|---|---|
 | ath-1973 | pitch-faithful | -22.5 | 0.04 | +0.260 | +378 |
 | hul-2012 | pitch-faithful | -30.0 | 0.054 | +0.246 | +370 |
-| bou-1961 | directed-recitation | -667.5 | 0.067 | +0.233 | -268 |
+| bou-1961 | directed-recitation | -667.5 | 0.119 | +0.181 | -268 |
 | bou-1977 | pitch-faithful | -25.0 | 0.05 | +0.250 | +375 |
 | her-1991 | dynamic | -320.0 | 0.637 | -0.337 | +80 |
 

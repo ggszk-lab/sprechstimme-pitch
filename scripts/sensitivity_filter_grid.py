@@ -4,7 +4,7 @@ From results/note_errors_all_segments.csv (demucs_vocals source), re-runs
 filter -> per-segment metrics -> per-recording aggregation -> three-type
 classification for a 3x3 grid of voiced / IQR thresholds
 (voiced in {0.3, 0.5, 0.7} x IQR in {300, 500, 700} cents; the
-subharmonic criterion is held fixed) and checks agreement with the
+octave criterion is held fixed) and checks agreement with the
 baseline (voiced 0.5 / IQR 500).
 
 As a by-product, also exports the per-segment direction agreement
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "results/note_errors_all_segments.csv"
 OUT_DIR = ROOT / "results/sensitivity"
 
-SUBH = {"oct_1", "oct_2", "fifth_down", "fifth_up"}
+SUBH = {"oct_1", "oct_2"}
 SIGMA_THR, OFFSET_THR = 0.3, 400.0
 VOICED_GRID = (0.3, 0.5, 0.7)
 IQR_GRID = (300.0, 500.0, 700.0)

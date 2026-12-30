@@ -7,7 +7,7 @@ This module provides:
 - :func:`note_f0_iqr_cent`        — interquartile range of voiced f0
   (in cents, relative to A4).
 - :func:`classify_pitch_class_error` — categorise a per-note error as
-  octave / fifth / within (subharmonic detection).
+  octave / fifth / within.
 - :func:`is_pyin_unreliable`      — combine the above into a boolean flag
   with a human-readable reasons string.
 
@@ -16,8 +16,7 @@ a note is *unreliable* when **any** of these hold:
 
 1. ``voiced_ratio < voiced_ratio_threshold`` (default ``0.5``)
 2. ``f0_iqr_cent > f0_iqr_threshold_cent`` (default ``500``)
-3. The per-note error matches a subharmonic pitch-class
-   (``oct_1`` / ``oct_2`` / ``fifth_down`` / ``fifth_up``) within
+3. The per-note error is an octave error (``oct_1`` / ``oct_2``) within
    ``pitch_class_error_tol_cent`` (default ``50``).
 
 The intent is to filter pYIN locking errors, not the performer's
@@ -45,12 +44,16 @@ __all__ = [
     "VOICED_RATIO_THRESHOLD",
     "F0_IQR_THRESHOLD_CENT",
     "PITCH_CLASS_ERROR_TOL_CENT",
+    "UNRELIABLE_PITCH_CLASSES",
 ]
 
 
 VOICED_RATIO_THRESHOLD = 0.5
 F0_IQR_THRESHOLD_CENT = 500.0
 PITCH_CLASS_ERROR_TOL_CENT = 50.0
+# A fifth (3:2) is not a sub-multiple of F0 and can be a genuine deviation,
+# so the fifth labels are diagnostic only.
+UNRELIABLE_PITCH_CLASSES = frozenset({"oct_1", "oct_2"})
 
 
 @dataclass
@@ -132,7 +135,10 @@ def classify_pitch_class_error(
     err_cent: float,
     tol: float = PITCH_CLASS_ERROR_TOL_CENT,
 ) -> str:
-    """Classify a per-note error into pYIN-typical subharmonic categories.
+    """Label a per-note error that falls near an octave or a fifth.
+
+    Only the octave labels count as tracking errors in
+    :func:`is_pyin_unreliable`; the fifth labels are diagnostic.
 
     Returns one of:
 
@@ -185,7 +191,7 @@ def is_pyin_unreliable(
     (is_unreliable, reasons)
         ``reasons`` is a comma-separated string drawn from
         ``{"no_estimate", "voiced_low", "iqr_high",
-        "pitch_class_<oct_1|oct_2|fifth_down|fifth_up>"}``,
+        "pitch_class_<oct_1|oct_2>"}``,
         empty when the note is reliable.
     """
     reasons: list[str] = []
@@ -202,7 +208,7 @@ def is_pyin_unreliable(
         ):
             reasons.append("iqr_high")
 
-    if pitch_class_error not in ("within", "nan", "", None):
+    if pitch_class_error in UNRELIABLE_PITCH_CLASSES:
         reasons.append(f"pitch_class_{pitch_class_error}")
 
     return (len(reasons) > 0, ",".join(reasons))

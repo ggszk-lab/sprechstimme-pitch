@@ -85,8 +85,7 @@ def score_exact(metadata, tmp_path_factory):
 @pytest.fixture(scope="module")
 def transposed_down(metadata, tmp_path_factory):
     # -600 cents: far beyond the 400-cent offset threshold, but safely
-    # outside the +/-700 and +/-1200 subharmonic windows of the
-    # reliability filter (a -700 shift would be flagged as fifth_down).
+    # outside the +/-1200 octave window of the reliability filter.
     return _run(metadata, -600.0, tmp_path_factory.mktemp("synth"))
 
 

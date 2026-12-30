@@ -50,13 +50,17 @@ frames and the per-segment metrics.
 | `f0_iqr_cent` | interquartile range of f0 within the note window, cents |
 | `est_cent_median` | median estimated pitch of the note, cents |
 | `error_cent`, `abs_error_cent` | signed / absolute deviation from `ref_pitch_cent` |
-| `pitch_class_error` | `within` or a subharmonic/octave label (`oct_1`, `oct_2`, `fifth_down`, `fifth_up`, …) |
-| `is_pyin_unreliable` | reliability-filter verdict (voiced < 0.5 OR IQR > 500c OR subharmonic lock) |
+| `pitch_class_error` | `within` or an octave/fifth label (`oct_1`, `oct_2`, `fifth_down`, `fifth_up`, …) |
+| `is_pyin_unreliable` | reliability-filter verdict (voiced < 0.5 OR IQR > 500c OR octave error; the fifth labels are diagnostic only) |
 | `unreliable_reasons` | which criteria fired (empty when reliable) |
 
-With the paper's baseline filter, 15 of 120 notes (demucs_vocals,
+With the paper's baseline filter, 10 of 120 notes (demucs_vocals,
 5 recordings x 24 notes) are flagged unreliable; on the unseparated
-`original` source the count rises to 24.
+`original` source the count rises to 18.
+
+Release v1.0 and the JSMPC 2026 proceedings paper also excluded notes
+labelled `fifth_down` / `fifth_up` (15 and 24 notes). Only the bou-1961
+values differ as a result; see [docs/method.md](../docs/method.md) §4.
 
 ## Per-segment / per-recording layer
 
@@ -95,7 +99,7 @@ python scripts/export_pca.py  # needs numpy + scikit-learn (installed via uv syn
 
 | file | content |
 |---|---|
-| `pca/pca_explained_variance.csv` | eigenvalue, variance ratio, cumulative per PC (PC1 72.1%, PC2 24.6%) |
+| `pca/pca_explained_variance.csv` | eigenvalue, variance ratio, cumulative per PC (PC1 73.6%, PC2 22.7%) |
 | `pca/pca_loadings.csv` | raw component vectors and the sqrt(eigenvalue)-scaled loadings drawn as biplot arrows |
 | `pca/pca_scores.csv` | PC1/PC2 coordinates of the five recordings |
 
@@ -120,7 +124,7 @@ python scripts/sensitivity_pyin_perturbation.py   # needs audio under data/audio
 | `E1_sensitivity_summary.md` | `sensitivity_e1.py` | human-readable summary of the above |
 | `filter_grid_types.csv` | `sensitivity_filter_grid.py` | reliability-filter thresholds grid, voiced x IQR 3x3 (all cells reproduce the baseline types) |
 | `sign_agreement.csv` | `sensitivity_filter_grid.py` | per-segment direction agreement of kept adjacent intervals (complement to rank-based contour) |
-| `pyin_unreliability_sensitivity.csv` | exported from the private analysis repository | flagged-note counts over the same voiced x IQR 3x3 filter grid (n_flagged 13-24 of 120; the paper's "13 to 24" figure) plus MAE summaries |
+| `pyin_unreliability_sensitivity.csv` | exported from the private analysis repository | flagged-note counts over the same voiced x IQR 3x3 filter grid (n_flagged 8-20 of 120; the paper's "8 to 20" figure) plus MAE summaries |
 | `contour_convention.csv` | `sensitivity_contour_convention.py` | per-segment contour rho under the published bridging convention vs. a strict-adjacency convention (no interval across a filtered-out note) |
 | `contour_convention_summary.csv` | `sensitivity_contour_convention.py` | per-recording sigma_contour and classification under both conventions (all five types stable; the strict convention drops the aurally verified her-1991 inversion segment to a single interval) |
 | `pyin_perturbation_grid.csv` | `sensitivity_pyin_perturbation.py` | classification under a frame x hop 3x3 pYIN grid plus onset shifts (+-20/50 ms) and per-note jitter (+-30 ms, 3 seeds): 16 configs x 5 recordings, all types stable (needs user-supplied audio) |

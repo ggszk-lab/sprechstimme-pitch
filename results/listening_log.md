@@ -47,20 +47,20 @@ Demo recording outside the paper corpus: for sch-1940-sti
 
 ## 2. Note-level checks with recorded verdicts
 
-### hul-2012, m8.2 — C♯5 ("mich"), estimated ≈ 1220 cents low → excluded as subharmonic lock
+### hul-2012, m8.2 — C♯5 ("mich"), estimated ≈ 1220 cents low → excluded as octave error
 
-Flagged by the subharmonic criterion (`oct_1`). By ear the pitch is
+Flagged by the octave criterion (`oct_1`). By ear the pitch is
 **not** taken an octave down; the syllable sits in the dense consonant
 cluster of "bannt mich". pYIN nevertheless tracks tightly
 (voiced ratio 0.92, IQR 50 cents) one octave below the notated
-pitch — the signature of a first-subharmonic lock, not of consonant
+pitch — the signature of an octave error, not of consonant
 noise. Verdict: tracking error, excluded. (Recorded 2026-04-26;
 this note alone had inflated the segment's mean absolute error from
 about 30 to about 208 cents.)
 
 ### hul-2012, m19.3 — G♯4, sung ≈ 770 cents low → verified intentional, kept
 
-Not flagged (770 cents matches no subharmonic within the ±50-cent
+Not flagged (770 cents is not an octave within the ±50-cent
 window). By ear this is clearly an **intentional downward Sprechstimme
 deflection**: the realized pitch itself is low, and pYIN tracks it
 correctly (voiced ratio 1.0, IQR 50 cents). Verdict: genuine performer
@@ -78,30 +78,25 @@ the phrase's direction, not a tracking artifact; the kept notes stand.
 (Recorded 2026-04-26. Only 4 notes / 3 interval pairs survive the
 filter in this segment; the small-n caveat is discussed in the paper.)
 
-## 3. Reliability-filter flag inventory (15 of 120 notes, Demucs vocals)
+## 3. Reliability-filter flag inventory (10 of 120 notes, Demucs vocals)
 
 All notes flagged by the reliability filter (voiced ratio < 0.5, or
-within-note F0 IQR > 500 cents, or subharmonic lock within ±50 cents of
-±1200/±2400/±700). Reasons come from
+within-note F0 IQR > 500 cents, or octave error within ±50 cents of
+±1200/±2400). Reasons come from
 [`note_errors_all_segments.csv`](note_errors_all_segments.csv);
 the filter is an operational definition on acoustic symptoms, and the
 voiced/IQR criteria need no aural adjudication (they flag the absence
 of a stable pitch, not a wrong one). Notes flagged by the
-score-referencing subharmonic criterion are the ones where listening
-matters (could the "lock" be a genuine octave/fifth deviation?);
-their verdicts are given below.
+score-referencing octave criterion are the ones where listening
+matters (could the "lock" be a genuine octave deviation?);
+the verdict is in Section 2.
 
 | recording | note | pitch | error (c) | reason | listening note |
 |---|---|---|---|---|---|
 | hul-2012 | m5.6 | D4 | +50 | iqr_high | — (no stable pitch to adjudicate) |
-| hul-2012 | m8.2 | C♯5 | −1220 | subharmonic (oct_1) | **checked — lock, excluded** (Section 2) |
+| hul-2012 | m8.2 | C♯5 | −1220 | octave (oct_1) | **checked — lock, excluded** (Section 2) |
 | hul-2012 | m8.3 | C5 | −10 | iqr_high | — |
 | hul-2012 | m19.2 | B4 | −60 | iqr_high | — |
-| bou-1961 | m5.4 | G♯4 | −700 | subharmonic (fifth_down) | **checked — sung low** (see below) |
-| bou-1961 | m8.1 | C5 | −720 | subharmonic (fifth_down) | **checked — sung low** (see below) |
-| bou-1961 | m8.2 | C♯5 | −680 | subharmonic (fifth_down) | **checked — sung low** (see below) |
-| bou-1961 | m8.3 | C5 | −745 | subharmonic (fifth_down) | **checked — sung low** (see below) |
-| bou-1961 | m19.4 | C5 | −680 | subharmonic (fifth_down) | **checked — sung low** (see below) |
 | her-1991 | m5.5 | B4 | −540 | iqr_high | — |
 | her-1991 | m8.1 | C5 | −620 | iqr_high | — |
 | her-1991 | m8.2 | C♯5 | (no estimate) | voiced_low | — |
@@ -109,24 +104,36 @@ their verdicts are given below.
 | her-1991 | m19.3 | G♯4 | +380 | voiced_low, iqr_high | — |
 | her-1991 | m19.5 | B4 | −1480 | iqr_high | — |
 
-**bou-1961 fifth-down flags (author check, 2026-07-19, note-level
-Reaper regions against the Wergo issue):** at all five flagged notes
-the voice is audibly *low* — the delivery sits in the same low region
-as the estimates, consistent with the recording's overall offset of
-−668 cents. The exact pitch is hard to discern in places (low
-chest-voice recitation, 1961 source), so a cent-level confirmation of
-the estimates is not claimed. Verdict: these are **not** confirmed
-tracking locks; the score-referencing criterion here conservatively
-excludes plausibly genuine low pitches. The exclusions are retained by
-design (the filter is an operational definition), and they do not
-affect the results: retaining the notes would only reinforce the
-measured offset, and the classification is stable across the filter
-grid (`sensitivity/filter_grid_types.csv`). Independent of the
-per-note verdicts, the bou-1961 note estimates reproduce the notated
-direction profile (on m5, all six note medians — including the flagged
-G#4 — follow down-up-up-up-down, with per-note voiced ratios of
-0.86–1.00 and within-note IQRs of 40–360 cents), which a stable lock
-or flute leakage would not produce.
+### bou-1961, five notes near -700 cents → sung low, kept
+
+| note | pitch | error (c) |
+|---|---|---|
+| m5.4 | G♯4 | −700 |
+| m8.1 | C5 | −720 |
+| m8.2 | C♯5 | −680 |
+| m8.3 | C5 | −745 |
+| m19.4 | C5 | −680 |
+
+Author check, 2026-07-19, note-level Reaper regions against the Wergo
+issue: at all five notes the voice is audibly *low* — the delivery sits
+in the same low region as the estimates, consistent with the recording's
+overall offset of −668 cents. The exact pitch is hard to discern in
+places (low chest-voice recitation, 1961 source), so a cent-level
+confirmation of the estimates is not claimed. Verdict: these are **not**
+confirmed tracking locks.
+
+Up to release v1.0 (and in the JSMPC 2026 proceedings paper) the filter
+excluded these notes because they lie a fifth from the score. That
+criterion was dropped on 2026-12-30: a fifth is not a sub-multiple of the
+true F0, and the listening verdict above speaks against exclusion. The
+exclusion had not been neutral. With the notes kept, the offset and type
+of bou-1961 are unchanged, but its median range moves from 0.83 to 0.96,
+its median contour from 0.87 to 0.80 and its contour spread from 0.07 to
+0.12. Independent of the per-note verdicts, the bou-1961 note estimates
+reproduce the notated direction profile (on m5, all six note medians
+follow down-up-up-up-down, with per-note voiced ratios of 0.86–1.00 and
+within-note IQRs of 40–360 cents), which a stable lock or flute leakage
+would not produce.
 
 ## 4. Known gaps
 
