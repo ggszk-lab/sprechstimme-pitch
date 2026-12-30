@@ -73,8 +73,14 @@ supporting statistics. This file is the input to
 
 One row per recording: aggregated axes (`offset_med_cent`, `range_med`,
 `contour_med`, `contour_std`), the resulting `classified_type`
-(score-faithful / directed-recitation / dynamic), and the
+(pitch-faithful / directed-recitation / dynamic), and the
 `classification_basis` string spelling out which thresholds decided it.
+
+`pitch-faithful` means faithful to the notated pitches at the level of
+note medians; it says nothing about rhythm, dynamics, timbre, or how each
+pitch is left. The same type was called `score-faithful` in release v1.0
+and in the JSMPC 2026 proceedings paper; the rule and all assignments are
+unchanged.
 
 ## PCA layer (`pca/`)
 

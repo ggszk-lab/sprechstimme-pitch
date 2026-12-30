@@ -97,7 +97,7 @@ def test_metadata_covers_recording(metadata):
     assert not seg_map[seg_map["recording_id"] == RECORDING_ID].empty
 
 
-def test_score_exact_is_score_faithful(score_exact):
+def test_score_exact_is_pitch_faithful(score_exact):
     metrics_list, notes = score_exact
     assert len(metrics_list) == 4  # four voice segments (m10-11 has no notes)
     assert not notes["is_pyin_unreliable"].any(), (
@@ -112,7 +112,7 @@ def test_score_exact_is_score_faithful(score_exact):
             register_offset_cent=agg["register_offset_cent"],
             contour_std=agg["contour_correlation_std"],
         )
-        == "score-faithful"
+        == "pitch-faithful"
     )
 
 

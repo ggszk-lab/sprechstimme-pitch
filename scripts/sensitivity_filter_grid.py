@@ -83,7 +83,7 @@ def classify_all(segs, vthr, ithr):
         elif abs(off) > OFFSET_THR:
             types[rec] = "directed-recitation"
         else:
-            types[rec] = "score-faithful"
+            types[rec] = "pitch-faithful"
     return types
 
 

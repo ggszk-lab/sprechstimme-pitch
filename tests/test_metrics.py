@@ -138,8 +138,8 @@ def test_classify_performance_directed_recitation() -> None:
     )
 
 
-def test_classify_performance_score_faithful() -> None:
+def test_classify_performance_pitch_faithful() -> None:
     assert (
         classify_performance(register_offset_cent=50.0, contour_std=0.1)
-        == "score-faithful"
+        == "pitch-faithful"
     )

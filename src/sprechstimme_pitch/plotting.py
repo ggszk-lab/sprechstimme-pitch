@@ -61,13 +61,13 @@ RECORDING_LABELS = {
 }
 
 TYPE_COLOR = {
-    'score-faithful': '#4C9F70',
+    'pitch-faithful': '#4C9F70',
     'directed-recitation': '#C44E52',
     'dynamic': '#8172B2',
 }
 
 TYPE_LABEL = {
-    'score-faithful': 'Score-Faithful',
+    'pitch-faithful': 'Pitch-Faithful',
     'directed-recitation': 'Directed Recitation',
     'dynamic': 'Dynamic',
 }
@@ -289,7 +289,7 @@ def plot_type_classification_flow(
     offset_label = f'|offset|\n> {int(THRESHOLD_OFFSET_ABS_CENT)}c?'
     draw_box(ax, nodes['offset_decision'], offset_label, 'lightyellow')
     draw_box(ax, nodes['directed'], 'Directed\nRecitation', TYPE_COLOR['directed-recitation'])
-    draw_box(ax, nodes['faithful'], 'Score-\nFaithful', TYPE_COLOR['score-faithful'])
+    draw_box(ax, nodes['faithful'], 'Pitch-\nFaithful', TYPE_COLOR['pitch-faithful'])
 
     # Draw arrows
     def draw_arrow(ax, start, end, label=''):

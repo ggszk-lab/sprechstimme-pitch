@@ -184,7 +184,7 @@ def classify_performance(
     1. ``contour_std > contour_std_threshold`` → ``'dynamic'``
     2. else ``|register_offset| > offset_abs_threshold_cent`` →
        ``'directed-recitation'``
-    3. else → ``'score-faithful'``
+    3. else → ``'pitch-faithful'``
 
     Parameters
     ----------
@@ -204,4 +204,4 @@ def classify_performance(
         return "dynamic"
     if abs_offset > offset_abs_threshold_cent:
         return "directed-recitation"
-    return "score-faithful"
+    return "pitch-faithful"

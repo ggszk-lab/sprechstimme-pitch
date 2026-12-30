@@ -110,7 +110,7 @@ def classify(contour_std: float, offset_abs: float) -> str:
         return "dynamic"
     if not math.isnan(offset_abs) and offset_abs > THRESHOLD_OFFSET_ABS:
         return "directed-recitation"
-    return "score-faithful"
+    return "pitch-faithful"
 
 
 def main() -> None:

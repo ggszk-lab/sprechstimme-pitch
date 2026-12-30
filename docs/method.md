@@ -38,7 +38,7 @@ score_events.csv                       segments.csv
                       |
                       v
             aggregate_metrics      ->     classify_performance
-            (per-recording)               (score-faithful / directed-recitation / dynamic)
+            (per-recording)               (pitch-faithful / directed-recitation / dynamic)
                       |
                       v
             sprechstimme_pitch.plotting.*
@@ -127,7 +127,7 @@ decision flow (see `metrics.classify_performance`):
 ```
 contour_std > 0.3 ?                 -> dynamic
 otherwise, |offset| > 400 cents ?   -> directed-recitation
-otherwise                            -> score-faithful
+otherwise                            -> pitch-faithful
 ```
 
 Both thresholds are tuneable function arguments
