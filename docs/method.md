@@ -196,8 +196,9 @@ means reliable. This makes per-corpus filter audits cheap.
 
 The voiced-ratio and IQR criteria mark notes *without one stable pitch*.
 That can be a tracking failure, but also a genuine wide glide of the kind
-Schoenberg's foreword describes, so these criteria may remove real
-Sprechstimme. Dropping the IQR criterion leaves all five types unchanged;
+Schoenberg's foreword describes, so these criteria remove some real
+Sprechstimme: by ear, three of the eight notes flagged by IQR are glides and
+five could not be decided (see the listening log). Dropping the IQR criterion leaves all five types unchanged;
 dropping the whole filter turns hul-2012 into `variable-contour` through its
 one octave error (`results/sensitivity/data_variants.csv`).
 

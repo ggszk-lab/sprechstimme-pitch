@@ -86,6 +86,13 @@ and m19.7 100 cents above it.
 (Recorded 2026-04-26. Only 4 notes / 3 interval pairs survive the
 filter in this segment; the small-n caveat is discussed in the paper.)
 
+### Three low notes in m. 19: pitch and syllable → confirmed
+
+Note windows are apportioned from notated durations, so a low estimate could
+belong to a neighbouring syllable. Checked on 2026-12-31: bou-1961 m19.3
+("des", −1305 cents), her-1991 m19.6 ("schwar-", −1090) and hul-2012 m19.3
+("des", −770) are all audibly low, and the low pitch falls on the syllable named.
+
 ## 3. Reliability-filter flag inventory (10 of 120 notes, Demucs vocals)
 
 All notes flagged by the reliability filter (voiced ratio < 0.5, or
@@ -94,24 +101,28 @@ within-note F0 IQR > 500 cents, or octave error within ±50 cents of
 [`note_errors_all_segments.csv`](note_errors_all_segments.csv);
 the filter is an operational definition on acoustic symptoms, and the
 voiced/IQR criteria flag the absence of one stable pitch, not a wrong
-one. That can be a tracking failure or a genuine wide glide; the eight
-notes flagged by IQR have not been checked by ear for which it is. Notes flagged by the
+one. That can be a tracking failure or a genuine wide glide. The eight
+notes flagged by IQR were checked by ear on 2026-12-31: three are glides, and
+five could not be decided (three in a slightly husky voice without a clear
+glide, two with the resonance of the preceding note in the window). They stay
+excluded because one median does not represent them, not because they are
+known to be errors. Notes flagged by the
 score-referencing octave criterion are the ones where listening
 matters (could the "lock" be a genuine octave deviation?);
 the verdict is in Section 2.
 
 | recording | note | pitch | error (c) | reason | listening note |
 |---|---|---|---|---|---|
-| hul-2012 | m5.6 | D4 | +50 | iqr_high | — |
+| hul-2012 | m5.6 | D4 | +50 | iqr_high | unclear: slight glide; the note falls in the second half of the window, the first half holds the resonance of the preceding note |
 | hul-2012 | m8.2 | C♯5 | −1220 | octave (oct_1) | **checked — lock, excluded** (Section 2) |
-| hul-2012 | m8.3 | C5 | −10 | iqr_high | — |
-| hul-2012 | m19.2 | B4 | −60 | iqr_high | — |
-| her-1991 | m5.5 | B4 | −540 | iqr_high | — |
-| her-1991 | m8.1 | C5 | −620 | iqr_high | — |
+| hul-2012 | m8.3 | C5 | −10 | iqr_high | unclear: resonance of the preceding note at the start of the window |
+| hul-2012 | m19.2 | B4 | −60 | iqr_high | glide |
+| her-1991 | m5.5 | B4 | −540 | iqr_high | clear glide |
+| her-1991 | m8.1 | C5 | −620 | iqr_high | glide |
 | her-1991 | m8.2 | C♯5 | (no estimate) | voiced_low | — |
-| her-1991 | m19.2 | B4 | −580 | iqr_high | — |
-| her-1991 | m19.3 | G♯4 | +380 | voiced_low, iqr_high | — |
-| her-1991 | m19.5 | B4 | −1480 | iqr_high | — |
+| her-1991 | m19.2 | B4 | −580 | iqr_high | unclear: slightly husky voice, no clear glide; hard to judge |
+| her-1991 | m19.3 | G♯4 | +380 | voiced_low, iqr_high | unclear: slightly husky voice, no clear glide; hard to judge |
+| her-1991 | m19.5 | B4 | −1480 | iqr_high | unclear: slightly husky voice, no clear glide; hard to judge |
 
 ### bou-1961, five notes near -700 cents → sung low, kept
 
