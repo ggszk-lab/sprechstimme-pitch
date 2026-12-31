@@ -2,7 +2,7 @@
 """Sensitivity analysis of the three-type classification (E1).
 
 Verifies how stable the three-type classification (pitch-faithful /
-directed-recitation / dynamic) is against (a) leave-one-segment-out
+directed-recitation / variable-contour) is against (a) leave-one-segment-out
 re-aggregation (4 -> 3 segments) and (b) a perturbation grid over the
 two classification thresholds.
 
@@ -19,7 +19,7 @@ Aggregation and classification follow the companion paper:
   contour_med = median(contour_correlation)
   contour_std = population standard deviation of contour_correlation (n divisor)
   classification (sequential thresholds):
-    contour_std > sigma_thr              -> dynamic
+    contour_std > sigma_thr              -> variable-contour
     else if |offset_med| > offset_thr    -> directed-recitation
     else                                 -> pitch-faithful
 
@@ -59,7 +59,7 @@ def classify(offset_med: float, contour_std: float,
              sigma_thr: float, offset_thr: float) -> str:
     """Sequential threshold classification."""
     if contour_std > sigma_thr:
-        return "dynamic"
+        return "variable-contour"
     if abs(offset_med) > offset_thr:
         return "directed-recitation"
     return "pitch-faithful"
@@ -202,8 +202,8 @@ def main() -> None:
             "baseline_type": b["type"],
             "offset_med_cent": round(b["offset_med"], 1),
             "contour_std": round(b["contour_std"], 3),
-            # contour_std distance to the dynamic boundary (sigma=0.30);
-            # positive = not yet dynamic
+            # contour_std distance to the variable-contour boundary (sigma=0.30);
+            # positive = not yet variable-contour
             "margin_to_sigma_thr": round(SIGMA_THR_BASE - b["contour_std"], 3),
             # distance to the directed boundary (|offset|=400);
             # positive = not yet reached
@@ -266,14 +266,14 @@ def main() -> None:
               "for all 5 recordings.\n")
     md.append("| sigma_thr | offset_thr | " + " | ".join(REC_ORDER) + " | =base |")
     md.append("|---|---|" + "---|" * (len(REC_ORDER) + 1))
-    abbr = {"pitch-faithful": "PF", "directed-recitation": "DR", "dynamic": "DY"}
+    abbr = {"pitch-faithful": "PF", "directed-recitation": "DR", "variable-contour": "VC"}
     for r in grid_rows:
         cells = " | ".join(abbr[r[rid]] for rid in REC_ORDER)
         base_mark = " ★" if r["is_base_cell"] else ""
         match = "✓" if r["matches_baseline"] else "✗"
         md.append(f"| {r['sigma_thr']:.2f} | {r['offset_thr']:.0f} | {cells} "
                   f"| {match}{base_mark} |")
-    md.append("\n(PF=pitch-faithful, DR=directed-recitation, DY=dynamic, "
+    md.append("\n(PF=pitch-faithful, DR=directed-recitation, VC=variable-contour, "
               "★=baseline cell)\n")
 
     md.append("## (c) Combined stability rate "
@@ -307,8 +307,8 @@ def main() -> None:
     md.append("- **bou-1961 (directed-recitation)** exceeds the 400c boundary "
               "by 268c (|offset|=668c); even its smallest LOSO value (530c) "
               "stays well beyond the boundary, so the type is stable.")
-    md.append("- **her-1991 (dynamic)** exceeds the 0.30 boundary by 0.337 "
-              "(contour_std=0.637) and remains dynamic even at sigma=0.35.")
+    md.append("- **her-1991 (variable-contour)** exceeds the 0.30 boundary by 0.337 "
+              "(contour_std=0.637) and remains variable-contour even at sigma=0.35.")
     md.append("")
 
     (OUT / "E1_sensitivity_summary.md").write_text("\n".join(md), encoding="utf-8")

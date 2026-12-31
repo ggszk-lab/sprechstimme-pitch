@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Export the PCA reported in the companion paper as CSV artifacts.
+"""Export the auxiliary PCA as CSV artifacts.
+
+This PCA was reported in the JSMPC 2026 proceedings paper. The journal
+manuscript no longer uses it (see results/README.md, PCA layer).
 
 Recomputes the 2-component PCA over the four normalized deviation
 quantities (the three axes plus sigma_contour) for the five paper-1
-recordings, exactly as drawn in the biplot (Figure 2 of the paper /
-notebook 02): per-recording aggregates -> four_axes_normalize ->
-StandardScaler -> PCA(n_components=2). The displayed loadings are the
+recordings, exactly as drawn in the biplot
+(``plotting.plot_pca_biplot``): per-recording aggregates ->
+four_axes_normalize -> StandardScaler -> PCA(n_components=2). The displayed loadings are the
 component vectors scaled by sqrt(explained variance), matching the
 arrows in the biplot; under scikit-learn's conventions at n=5 these
-are not bounded by +-1 and are not variable-component correlations
-(see the paper, Results, axis non-redundancy).
+are not bounded by +-1 and are not variable-component correlations.
 
 Input:  results/classification_summary.csv  (per-recording aggregates)
 Output: results/pca/

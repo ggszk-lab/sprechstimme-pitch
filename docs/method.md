@@ -38,11 +38,11 @@ score_events.csv                       segments.csv
                       |
                       v
             aggregate_metrics      ->     classify_performance
-            (per-recording)               (pitch-faithful / directed-recitation / dynamic)
+            (per-recording)               (pitch-faithful / directed-recitation / variable-contour)
                       |
                       v
             sprechstimme_pitch.plotting.*
-            (radar / PCA biplot / decision flow)
+            (radar / decision flow)
 ```
 
 `notebooks/01_quickstart.ipynb` walks through this pipeline end-to-end
@@ -51,7 +51,7 @@ on one segment.
 ## 2. Three-axis decomposition
 
 The deviation between a performer's pitch and the score is decomposed
-into three independent axes, each of which captures a different
+into three axes, each of which captures a different
 musical dimension of the speech-song spectrum.
 
 ### register (offset)
@@ -84,7 +84,7 @@ Values:
 The implementation requires at least `min_notes` reliable notes
 (default `3`) and a non-zero score variance; otherwise it returns NaN.
 
-### contour (direction)
+### contour (shape)
 
 Adherence to the score's pitch shape.
 
@@ -94,13 +94,20 @@ contour_correlation = spearmanr(diff(est), diff(score))   # adjacent intervals
 
 Values:
 
-- ≈ 1.0 — every interval moves in the direction the score asks for
-- 0 — independent of the score
-- ≈ -1.0 — systematically opposite to the score
+- ≈ 1.0 — the intervals are ranked as in the score (large rises, small
+  moves and large falls come where the score has them)
+- ≈ 0 — no rank relation to the score's intervals
+- ≈ -1.0 — ranked opposite to the score
 
 We use `np.diff` (adjacent pitch differences) rather than the raw
 sequence so the metric is invariant to register and range — those
 dimensions are captured by the other two axes.
+
+The value rests on few intervals (3 to 6 per segment). When the score
+repeats an interval and the performance has no ties, 1.0 cannot be reached:
+with all notes kept the highest attainable value is 1.00 in m5, 0.94 in m8,
+0.87 in m13 and 0.97 in m18.6--m19.5, and m13 (three intervals) can only take
+-0.87, 0 or 0.87. See `results/sensitivity/contour_attainable.csv`.
 
 A zero-variance guard returns NaN when either side has no interval
 variation (for example, all-equal score intervals on which Spearman is
@@ -114,7 +121,7 @@ voice segments of one recording:
 - `register_offset_cent`        — median across segments
 - `range_compression`           — median across segments
 - `contour_correlation_median`  — median across segments
-- `contour_correlation_std`     — std across segments (the dynamic axis)
+- `contour_correlation_std`     — std across segments (decides the variable-contour type)
 
 `metrics.aggregate_metrics` performs this rollup; missing per-segment
 values are skipped via nanmedian / nanstd.
@@ -125,7 +132,7 @@ A recording is classified into one of three types using a deterministic
 decision flow (see `metrics.classify_performance`):
 
 ```
-contour_std > 0.3 ?                 -> dynamic
+contour_std > 0.3 ?                 -> variable-contour
 otherwise, |offset| > 400 cents ?   -> directed-recitation
 otherwise                            -> pitch-faithful
 ```
@@ -136,9 +143,14 @@ calibrated against the five-recording paper-1 corpus and may need to be
 revisited when extending the analysis to additional recordings.
 
 The decision order matters: a recording with both a large register
-offset and high contour variability is labeled `dynamic` rather than
-`directed-recitation`, because variability across segments is the more
-diagnostic signal of an exploratory / shifting interpretation.
+offset and high contour variability is labeled `variable-contour` rather than
+`directed-recitation`, because a median offset and contour describe a
+recording poorly when its segments differ strongly from one another.
+
+The `variable-contour` type was called `dynamic` in release v1.0 and in the
+JSMPC 2026 proceedings paper. The rule and all assignments are unchanged;
+the new name says what is measured (contour that varies between segments)
+and avoids confusion with loudness.
 
 ## 4. pYIN reliability filtering (issue #12 spec)
 
@@ -182,6 +194,17 @@ three-axis computation.
 comma-separated string drawn from the tags above; the empty string
 means reliable. This makes per-corpus filter audits cheap.
 
+The voiced-ratio and IQR criteria mark notes *without one stable pitch*.
+That can be a tracking failure, but also a genuine wide glide of the kind
+Schoenberg's foreword describes, so these criteria may remove real
+Sprechstimme. Dropping the IQR criterion leaves all five types unchanged;
+dropping the whole filter turns hul-2012 into `variable-contour` through its
+one octave error (`results/sensitivity/data_variants.csv`).
+
+The results also depend on source separation: on the unseparated originals
+both Boulez recordings become `variable-contour`, because their contour
+values turn erratic where the flute sounds with the voice.
+
 ## 5. Segment-to-score alignment
 
 `segment_score_map.csv` lists, for each `(recording_id, segment_id)`
@@ -204,7 +227,11 @@ intentionally lightweight and works well when the performer's relative
 note durations stay close to the score's notated values.
 
 The fields `start_s` / `end_s` for the *segment* are annotated by hand
-in `segments.csv`; the per-note `start_s` / `end_s` in
+in `segments.csv`: initial positions came from matching the pitch track to
+the score (`ath-1973`, `hul-2012`) or from scaling the `ath-1973` positions
+to the length of the other recordings, and every start and end was then
+checked by ear and adjusted where necessary. No single note window was
+moved. The per-note `start_s` / `end_s` in
 `segment_score_map.csv` are then computed from those segment boundaries
 plus the score's `duration_qn`.
 
@@ -262,7 +289,7 @@ but stays pure-numpy). See the alignment docstring and
 | Three-axis metrics   | `sprechstimme_pitch.metrics`        | `compute_three_axis_metrics`          |
 | Aggregation          | `sprechstimme_pitch.metrics`        | `aggregate_metrics`                   |
 | Classification       | `sprechstimme_pitch.metrics`        | `classify_performance`                |
-| Visualization        | `sprechstimme_pitch.plotting`       | `plot_radar_chart`, `plot_pca_biplot`, `plot_type_classification_flow` |
+| Visualization        | `sprechstimme_pitch.plotting`       | `plot_radar_chart`, `plot_type_classification_flow` (`plot_pca_biplot`: JSMPC 2026 only) |
 
 All names are also re-exported at the package top level
 (`from sprechstimme_pitch import classify_performance` etc.).

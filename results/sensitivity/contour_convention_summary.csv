@@ -3,4 +3,4 @@ ath-1973,22.5,0.0399,0.0399,0.9206,0.9206,pitch-faithful,pitch-faithful,stable
 hul-2012,30.0,0.0541,0.0727,0.8830,0.8660,pitch-faithful,pitch-faithful,stable
 bou-1961,667.5,0.1187,0.1187,0.8008,0.8008,directed-recitation,directed-recitation,stable
 bou-1977,25.0,0.0499,0.0499,0.9561,0.9561,pitch-faithful,pitch-faithful,stable
-her-1991,320.0,0.6374,0.4598,0.4743,0.9487,dynamic,dynamic,stable
+her-1991,320.0,0.6374,0.4598,0.4743,0.9487,variable-contour,variable-contour,stable

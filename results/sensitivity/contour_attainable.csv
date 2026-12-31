@@ -1,0 +1,5 @@
+segment_id,n_intervals,score_intervals_cent,max_contour,n_distinct_values
+seg_p07_m5,5,-300 +200 +400 +300 -900,1.0,21
+seg_p07_m8,6,+100 -100 +200 -100 -100 -200,0.941,32
+seg_p07_m13,3,-100 -300 -300,0.866,3
+seg_p07_m18b6_m19b5,6,-100 -300 +400 -100 -300 -700,0.971,57

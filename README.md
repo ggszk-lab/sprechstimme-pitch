@@ -9,7 +9,7 @@ three axes:
 
 - **register** (offset) — overall pitch shift relative to the score
 - **range** (compression) — compression / expansion of pitch span
-- **contour** (direction) — score-informed Spearman correlation of pitch shape
+- **contour** (shape) — score-informed Spearman correlation of pitch shape
 
 > **Status**: A companion journal article is in preparation; its
 > data-and-code statement will point at this repository. A companion
@@ -32,8 +32,8 @@ Open `notebooks/01_quickstart.ipynb` on Google Colab and *Run All*.
   from raw audio to the three-axis metrics.
 - [`notebooks/02_paper_reproduction.ipynb`](notebooks/02_paper_reproduction.ipynb) —
   batch pipeline over the five-recording corpus: per-segment metrics,
-  per-recording aggregation, type classification, and the three core
-  paper figures (radar, PCA biplot, decision flow). Recordings whose
+  per-recording aggregation, type classification, and the radar
+  and decision-flow figures. Recordings whose
   audio is not on disk are skipped, so the notebook works on any
   available subset.
 
@@ -42,8 +42,7 @@ Open `notebooks/01_quickstart.ipynb` on Google Colab and *Run All*.
 [`results/`](results/README.md) ships the derived data behind the
 companion paper: per-note pitch estimates with exclusion reasons,
 per-segment three-axis metrics, the type-classification summary, the
-sensitivity analyses (regenerable via `scripts/sensitivity_e1.py` and
-`scripts/sensitivity_filter_grid.py`), and the note-by-note
+sensitivity analyses (regenerable via `scripts/sensitivity_*.py`), and the note-by-note
 [listening log](results/listening_log.md).
 
 ## Run locally

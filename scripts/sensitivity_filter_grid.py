@@ -79,7 +79,7 @@ def classify_all(segs, vthr, ithr):
         off = statistics.median(d["off"])
         sc = statistics.pstdev(d["con"]) if len(d["con"]) > 1 else 0.0
         if sc > SIGMA_THR:
-            types[rec] = "dynamic"
+            types[rec] = "variable-contour"
         elif abs(off) > OFFSET_THR:
             types[rec] = "directed-recitation"
         else:

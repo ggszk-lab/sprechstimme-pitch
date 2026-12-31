@@ -132,16 +132,16 @@ recording.
 
 ## 6. Recording corpus (paper 1)
 
-Five recordings are covered by the shipped metadata. They span the
-song-to-speech spectrum that paper 1 analyses:
+Five recordings are covered by the shipped metadata (years are those of the
+issue consulted; `hul-2012` was recorded in 2011):
 
-| recording_id | Reciter / Conductor                | Year | Position on the spectrum (paper 1)|
+| recording_id | Conductor / Reciter                | Year | Type (paper 1)                    |
 |--------------|------------------------------------|------|-----------------------------------|
-| `ath-1973`   | Atherton (London Sinfonietta)      | 1973 | balanced                           |
-| `hul-2012`   | Hulburt et al.                     | 2012 | balanced                           |
-| `bou-1961`   | Boulez (Paris, early)              | 1961 | speech-leaning                     |
-| `bou-1977`   | Boulez (Sony / BBC, later)         | 1977 | song-leaning                       |
-| `her-1991`   | Heringer / Sinopoli                | 1991 | dynamic (high segment-to-segment variance) |
+| `ath-1973`   | Atherton / Thomas                  | 1973 | pitch-faithful                    |
+| `hul-2012`   | Hůla / Caiello                     | 2012 | pitch-faithful                    |
+| `bou-1961`   | Boulez / Pilarczyk                 | 1961 | directed-recitation               |
+| `bou-1977`   | Boulez / Minton                    | 1977 | pitch-faithful                    |
+| `her-1991`   | Herreweghe / Pousseur              | 1991 | variable-contour                  |
 
 `bou-1961` vs. `bou-1977` provides a same-conductor before/after
 contrast within the corpus.

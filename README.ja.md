@@ -8,7 +8,7 @@ reference implementation．
 
 - **register（offset）**: 楽譜音高に対する全体的な音高の上下シフト
 - **range（compression）**: 楽譜上の音高変動幅に対する圧縮／拡張
-- **contour（direction）**: 楽譜の音高輪郭への追従度（score-informed Spearman）
+- **contour（shape）**: 楽譜の音高輪郭への追従度（score-informed Spearman）
 
 > **Status**: 対応する論文誌論文（英語）は準備中で，その Data and code availability が本リポジトリを参照する予定．日本語の予稿は日本音楽知覚認知学会 2026 年度秋季研究発表会（2026-11-01，JSMPC2026(2)-13）で発表した．
 
@@ -26,15 +26,14 @@ reference implementation．
   単一セグメントでの end-to-end パイプライン．3 軸指標までの最短経路．
 - [`notebooks/02_paper_reproduction.ipynb`](notebooks/02_paper_reproduction.ipynb) —
   5 録音コーパスでのバッチ処理：per-segment 指標 → per-recording 集約 → 型分類，
-  論文 1 主要 3 図（radar / PCA biplot / 型分類フロー）の出力．
+  レーダー図と型分類フロー図の出力．
   音源がない録音は自動でスキップされるので部分集合でも動く．
 
 ## 公開データ（results/）
 
 [`results/`](results/README.md) に論文の派生データを同梱：音符単位の
 ピッチ推定値（除外理由付き）・セグメント単位 3 軸指標・型分類サマリ・
-感度分析一式（`scripts/sensitivity_e1.py` / `scripts/sensitivity_filter_grid.py`
-で再生成可能）・note-by-note の[聴取ログ](results/listening_log.md)．
+感度分析一式（`scripts/sensitivity_*.py` で再生成可能）・note-by-note の[聴取ログ](results/listening_log.md)．
 
 ## ローカルで動かす
 

@@ -15,7 +15,7 @@ bou-1977,m13,3,-10.0,0.024,pitch-faithful,pitch-faithful,True
 bou-1977,m18b6_m19b5,3,-10.0,0.055,pitch-faithful,pitch-faithful,True
 bou-1977,m5,3,-40.0,0.044,pitch-faithful,pitch-faithful,True
 bou-1977,m8,3,-40.0,0.058,pitch-faithful,pitch-faithful,True
-her-1991,m13,3,-290.0,0.695,dynamic,dynamic,True
-her-1991,m18b6_m19b5,3,-350.0,0.46,dynamic,dynamic,True
-her-1991,m5,3,-290.0,0.601,dynamic,dynamic,True
-her-1991,m8,3,-350.0,0.624,dynamic,dynamic,True
+her-1991,m13,3,-290.0,0.695,variable-contour,variable-contour,True
+her-1991,m18b6_m19b5,3,-350.0,0.46,variable-contour,variable-contour,True
+her-1991,m5,3,-290.0,0.601,variable-contour,variable-contour,True
+her-1991,m8,3,-350.0,0.624,variable-contour,variable-contour,True

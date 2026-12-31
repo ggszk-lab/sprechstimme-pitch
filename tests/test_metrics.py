@@ -117,14 +117,14 @@ def test_aggregate_uses_nanmedian() -> None:
     assert agg["contour_correlation_median"] == pytest.approx(0.85)
 
 
-def test_classify_performance_dynamic_takes_priority() -> None:
-    # Large offset AND high contour_std -> dynamic wins.
+def test_classify_performance_variable_contour_takes_priority() -> None:
+    # Large offset AND high contour_std -> variable-contour wins.
     assert (
         classify_performance(
             register_offset_cent=THRESHOLD_OFFSET_ABS_CENT + 100,
             contour_std=THRESHOLD_CONTOUR_STD + 0.1,
         )
-        == "dynamic"
+        == "variable-contour"
     )
 
 

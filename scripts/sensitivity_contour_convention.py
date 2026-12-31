@@ -107,7 +107,7 @@ def median(xs: list[float]) -> float:
 
 def classify(contour_std: float, offset_abs: float) -> str:
     if not math.isnan(contour_std) and contour_std > THRESHOLD_CONTOUR_STD:
-        return "dynamic"
+        return "variable-contour"
     if not math.isnan(offset_abs) and offset_abs > THRESHOLD_OFFSET_ABS:
         return "directed-recitation"
     return "pitch-faithful"

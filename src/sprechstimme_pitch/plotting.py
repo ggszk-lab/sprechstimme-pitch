@@ -54,22 +54,22 @@ MARKER_MAP = {
 
 RECORDING_LABELS = {
     'ath-1973': 'Atherton (1973)',
-    'hul-2012': 'Hulburt (2012)',
+    'hul-2012': 'Hůla (2012)',
     'bou-1961': 'Boulez (1961)',
     'bou-1977': 'Boulez (1977)',
-    'her-1991': 'Heringer (1991)',
+    'her-1991': 'Herreweghe (1991)',
 }
 
 TYPE_COLOR = {
     'pitch-faithful': '#4C9F70',
     'directed-recitation': '#C44E52',
-    'dynamic': '#8172B2',
+    'variable-contour': '#8172B2',
 }
 
 TYPE_LABEL = {
     'pitch-faithful': 'Pitch-Faithful',
     'directed-recitation': 'Directed Recitation',
-    'dynamic': 'Dynamic',
+    'variable-contour': 'Variable Contour',
 }
 
 
@@ -86,7 +86,7 @@ def four_axes_normalize(
     - abs_offset: |register_offset| / 1000 (transpose deviation)
     - range_dev: |1 - range_compression| (range deviation)
     - contour_dev: 1 - contour_correlation (contour deviation)
-    - contour_std: contour standard deviation (dynamic quality)
+    - contour_std: contour standard deviation across segments
 
     Args:
         register_offset_cent: median pitch offset in cents
@@ -125,7 +125,7 @@ def plot_radar_chart(
         '|offset|/1000\n(transpose)',
         '|1-range|\n(range dev.)',
         '1-contour\n(contour dev.)',
-        'contour_std\n(dynamic)',
+        'contour_std\n(variability)',
     ]
 
     angles = np.linspace(0, 2 * np.pi, len(axis_keys), endpoint=False).tolist()
@@ -166,6 +166,9 @@ def plot_pca_biplot(
 ) -> tuple[plt.Figure, plt.Axes]:
     """
     Plot PCA biplot of normalized four-axis metrics.
+
+    Kept for the JSMPC 2026 proceedings figure; the journal manuscript does
+    not use it (see results/README.md, PCA layer).
 
     Args:
         recordings_data: dict mapping rec_id → normalized axes dict
@@ -262,7 +265,7 @@ def plot_type_classification_flow(
     nodes = {
         'start': (0.5, 0.9),
         'contour_decision': (0.5, 0.7),
-        'dynamic': (0.3, 0.45),
+        'variable': (0.3, 0.45),
         'offset_decision': (0.7, 0.5),
         'directed': (0.85, 0.25),
         'faithful': (0.55, 0.25),
@@ -285,7 +288,7 @@ def plot_type_classification_flow(
     draw_box(ax, nodes['start'], 'Start', 'lightgray')
     contour_label = f'contour_std\n> {THRESHOLD_CONTOUR_STD}?'
     draw_box(ax, nodes['contour_decision'], contour_label, 'lightyellow')
-    draw_box(ax, nodes['dynamic'], 'Dynamic', TYPE_COLOR['dynamic'])
+    draw_box(ax, nodes['variable'], 'Variable\nContour', TYPE_COLOR['variable-contour'])
     offset_label = f'|offset|\n> {int(THRESHOLD_OFFSET_ABS_CENT)}c?'
     draw_box(ax, nodes['offset_decision'], offset_label, 'lightyellow')
     draw_box(ax, nodes['directed'], 'Directed\nRecitation', TYPE_COLOR['directed-recitation'])
@@ -304,7 +307,7 @@ def plot_type_classification_flow(
             ax.text(mid[0], mid[1] + 0.02, label, fontsize=9, ha='center', style='italic')
 
     draw_arrow(ax, nodes['start'], nodes['contour_decision'])
-    draw_arrow(ax, nodes['contour_decision'], nodes['dynamic'], 'YES')
+    draw_arrow(ax, nodes['contour_decision'], nodes['variable'], 'YES')
     draw_arrow(ax, nodes['contour_decision'], nodes['offset_decision'], 'NO')
     draw_arrow(ax, nodes['offset_decision'], nodes['directed'], 'YES')
     draw_arrow(ax, nodes['offset_decision'], nodes['faithful'], 'NO')
@@ -313,7 +316,7 @@ def plot_type_classification_flow(
     for rec_id, (offset, c_std) in recordings_data.items():
         rec_type = classify_performance(offset, c_std)
         node_pos = nodes[
-            'dynamic' if rec_type == 'dynamic'
+            'variable' if rec_type == 'variable-contour'
             else 'directed' if rec_type == 'directed-recitation'
             else 'faithful'
         ]

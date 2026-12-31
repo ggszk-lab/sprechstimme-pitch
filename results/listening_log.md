@@ -24,9 +24,14 @@ to the notated pitch (A4 = 440 Hz).
 ## 1. Segment-window verification (segment level)
 
 Boundaries of the four voice segments (m5, m8, m13, m18.6--m19.5) and
-the flute-only reference window (m10--11) per recording.
+the flute-only reference window (m10--11) per recording. The third column
+gives how the *initial* positions were obtained. Every start and end was
+then checked by ear and adjusted per recording where necessary, so the
+final windows are not exact multiples of the ath-1973 ones. Inside a
+segment the notes divide the time strictly in proportion to their notated
+durations; no single note window was moved.
 
-| recording | segments | how set | listening check |
+| recording | segments | initial position | listening check |
 |---|---|---|---|
 | ath-1973 | m18.6--19.5 | set aurally at pilot stage (apportioning reference for all other recordings) | boundary set by ear; note-level subdivision is duration-weighted and marked provisional in the metadata |
 | ath-1973 | m5, m8, m13 | estimated from pYIN F0 pattern matching | verified by listening, 2026-04-26 |
@@ -71,10 +76,13 @@ the axes are meant to observe. (Recorded 2026-04-26.)
 ### her-1991, m19.6--19.7 — inverted contour (ρ = −0.50 at m18.6--m19.5) → verified performer action
 
 Aural check of the segment with negative contour correlation: Pousseur
-takes the notated G♯4 (m19.6) down an octave and keeps the following
-C♯4 (m19.7) in the same low register, so the realized line **rises**
+takes the notated G♯4 (m19.6) down by about an octave and sings the
+following C♯4 (m19.7) near its notated pitch, so the realized line **rises**
 where the notated line falls. Verdict: a deliberate re-composition of
 the phrase's direction, not a tracking artifact; the kept notes stand.
+Measured values: m19.6 is estimated 1090 cents below the notated pitch
+(about eleven semitones, outside the ±50-cent octave window of the filter)
+and m19.7 100 cents above it.
 (Recorded 2026-04-26. Only 4 notes / 3 interval pairs survive the
 filter in this segment; the small-n caveat is discussed in the paper.)
 
@@ -85,15 +93,16 @@ within-note F0 IQR > 500 cents, or octave error within ±50 cents of
 ±1200/±2400). Reasons come from
 [`note_errors_all_segments.csv`](note_errors_all_segments.csv);
 the filter is an operational definition on acoustic symptoms, and the
-voiced/IQR criteria need no aural adjudication (they flag the absence
-of a stable pitch, not a wrong one). Notes flagged by the
+voiced/IQR criteria flag the absence of one stable pitch, not a wrong
+one. That can be a tracking failure or a genuine wide glide; the eight
+notes flagged by IQR have not been checked by ear for which it is. Notes flagged by the
 score-referencing octave criterion are the ones where listening
 matters (could the "lock" be a genuine octave deviation?);
 the verdict is in Section 2.
 
 | recording | note | pitch | error (c) | reason | listening note |
 |---|---|---|---|---|---|
-| hul-2012 | m5.6 | D4 | +50 | iqr_high | — (no stable pitch to adjudicate) |
+| hul-2012 | m5.6 | D4 | +50 | iqr_high | — |
 | hul-2012 | m8.2 | C♯5 | −1220 | octave (oct_1) | **checked — lock, excluded** (Section 2) |
 | hul-2012 | m8.3 | C5 | −10 | iqr_high | — |
 | hul-2012 | m19.2 | B4 | −60 | iqr_high | — |
@@ -138,7 +147,7 @@ would not produce.
 ## 4. Known gaps
 
 - her-1991 m13 (contour correlation 0.00) has not been individually
-  listening-checked; the dynamic classification does not depend on it.
+  listening-checked; the variable-contour classification does not depend on it.
 - The note-level subdivision of the ath-1973 / hul-2012 pilot segment
   (m18.6--19.5) is duration-weighted and marked provisional in the
   metadata; segment boundaries themselves were set by ear.

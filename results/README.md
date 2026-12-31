@@ -9,7 +9,7 @@ the *input* metadata live in [`data/metadata/`](../data/metadata/).
 Provenance: these files were exported from the (private) analysis
 repository and are reproducible from the released code — the
 per-note layer via `notebooks/02_paper_reproduction.ipynb`, the
-sensitivity layer via the two scripts in [`scripts/`](../scripts/)
+sensitivity layer via the scripts in [`scripts/`](../scripts/)
 (see below). License: CC BY 4.0, same as the metadata CSVs.
 
 ## Listening log
@@ -31,6 +31,14 @@ ratio of RMS amplitudes between the separated vocals stem and the
 original mix — the residual flute leakage (0.5% for ath-1973 and
 hul-2012 up to 7.2% for bou-1961). Exported from the (private)
 analysis repository like the per-note layer.
+
+### `flute_tuning_m10_m11.csv`
+
+Rough tuning check on the same passage, original mix: circular mean of the
+flute's deviation from the nearest A4 = 440 Hz semitone (`deviation_cent`,
+within about 15 cents in every recording) and how closely the frames
+cluster around it (`concentration`, 0 to 1). Written by
+`scripts/check_flute_tuning.py` (needs audio under `data/audio/`).
 
 ## Per-note layer
 
@@ -77,20 +85,23 @@ supporting statistics. This file is the input to
 
 One row per recording: aggregated axes (`offset_med_cent`, `range_med`,
 `contour_med`, `contour_std`), the resulting `classified_type`
-(pitch-faithful / directed-recitation / dynamic), and the
+(pitch-faithful / directed-recitation / variable-contour), and the
 `classification_basis` string spelling out which thresholds decided it.
 
 `pitch-faithful` means faithful to the notated pitches at the level of
 note medians; it says nothing about rhythm, dynamics, timbre, or how each
 pitch is left. The same type was called `score-faithful` in release v1.0
-and in the JSMPC 2026 proceedings paper; the rule and all assignments are
-unchanged.
+and in the JSMPC 2026 proceedings paper. Likewise `variable-contour` was
+called `dynamic` there. The rule and all assignments are unchanged.
 
 ## PCA layer (`pca/`)
 
-The auxiliary PCA reported in the companion paper (Results, axis
-non-redundancy; the biplot figure): PCA over the four normalized
-deviation quantities (the three axes plus sigma_contour), n=5.
+An auxiliary PCA over the four normalized deviation quantities (the three
+axes plus sigma_contour), n=5. It was reported in the JSMPC 2026
+proceedings paper; the journal manuscript no longer uses it, because with
+five recordings it says little about how the axes relate. It is kept here
+for readers of the proceedings, whose own values are those of release v1.0
+(before the change to the reliability filter described above).
 Regenerate with:
 
 ```bash
@@ -112,6 +123,7 @@ sensitivity analysis and the appendix). Regenerate with:
 python scripts/sensitivity_e1.py                  # stdlib only
 python scripts/sensitivity_filter_grid.py         # needs scipy (installed via uv sync)
 python scripts/sensitivity_contour_convention.py  # stdlib only
+python scripts/sensitivity_data_variants.py       # needs scipy + pandas (installed via uv sync)
 python scripts/sensitivity_pyin_perturbation.py   # needs audio under data/audio/
 ```
 
@@ -127,5 +139,8 @@ python scripts/sensitivity_pyin_perturbation.py   # needs audio under data/audio
 | `pyin_unreliability_sensitivity.csv` | exported from the private analysis repository | flagged-note counts over the same voiced x IQR 3x3 filter grid (n_flagged 8-20 of 120; the paper's "8 to 20" figure) plus MAE summaries |
 | `contour_convention.csv` | `sensitivity_contour_convention.py` | per-segment contour rho under the published bridging convention vs. a strict-adjacency convention (no interval across a filtered-out note) |
 | `contour_convention_summary.csv` | `sensitivity_contour_convention.py` | per-recording sigma_contour and classification under both conventions (all five types stable; the strict convention drops the aurally verified her-1991 inversion segment to a single interval) |
+| `data_variants.csv` | `sensitivity_data_variants.py` | axes, sigma_contour and type under other note selections: without the IQR criterion, without any filter, only the 16 notes kept in all five recordings, without the G♯4 of her-1991 m19, and on the unseparated originals. Types change only without any filter (hul-2012) and without separation (bou-1961, bou-1977) |
+| `range_pooled.csv` | `sensitivity_data_variants.py` | range over all kept notes of a recording taken together, which unlike the median of the segment ranges includes the distances between segments; also with each segment left out |
+| `contour_attainable.csv` | `sensitivity_data_variants.py` | highest contour value reachable in each segment with all notes kept, given the repeated intervals of the score |
 | `pyin_perturbation_grid.csv` | `sensitivity_pyin_perturbation.py` | classification under a frame x hop 3x3 pYIN grid plus onset shifts (+-20/50 ms) and per-note jitter (+-30 ms, 3 seeds): 16 configs x 5 recordings, all types stable (needs user-supplied audio) |
 | `pyin_perturbation_segments.csv` | `sensitivity_pyin_perturbation.py` | per-segment three-axis values for every perturbation configuration |

@@ -152,7 +152,7 @@ def aggregate_metrics(
     - ``range_compression``            — median across segments
     - ``contour_correlation_median``   — median across segments
     - ``contour_correlation_std``      — std across segments (used for
-      the dynamic-type axis)
+      the axis that decides the variable-contour type)
     """
     if not metrics_list:
         raise ValueError("empty metrics list")
@@ -181,7 +181,7 @@ def classify_performance(
     Decision order matches the original
     ``performer_classification.ipynb`` flowchart:
 
-    1. ``contour_std > contour_std_threshold`` → ``'dynamic'``
+    1. ``contour_std > contour_std_threshold`` → ``'variable-contour'``
     2. else ``|register_offset| > offset_abs_threshold_cent`` →
        ``'directed-recitation'``
     3. else → ``'pitch-faithful'``
@@ -201,7 +201,7 @@ def classify_performance(
     c_std = contour_std if not np.isnan(contour_std) else 0.0
 
     if c_std > contour_std_threshold:
-        return "dynamic"
+        return "variable-contour"
     if abs_offset > offset_abs_threshold_cent:
         return "directed-recitation"
     return "pitch-faithful"
