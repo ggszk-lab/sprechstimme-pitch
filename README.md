@@ -97,7 +97,7 @@ this repository (see also [CITATION.cff](CITATION.cff)):
              Sprechstimme pitch in Pierrot lunaire No.~7},
   year    = {2026},
   url     = {https://github.com/ggszk-lab/sprechstimme-pitch},
-  version = {1.0.0},
+  version = {1.1.0},
   note    = {Reference implementation and released data for the
              companion paper (in preparation)}
 }
